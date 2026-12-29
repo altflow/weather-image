@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 LAT, LON, PLACE = 35.68, 139.69, "東京"
 W, H = 1072, 1448
-MARGIN = 40  # 余白 (px)
+MARGIN = 80  # 余白 (px)
 JST = timezone(timedelta(hours=9))
 FONT_DIR = "/usr/share/fonts/opentype/noto/"
 
