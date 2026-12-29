@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 LAT, LON, PLACE = 35.68, 139.69, "東京"
 W, H = 1072, 1448
+MARGIN = 40  # 余白 (px)
 JST = timezone(timedelta(hours=9))
 FONT_DIR = "/usr/share/fonts/opentype/noto/"
 
@@ -158,9 +159,15 @@ def render(data, now):
     text(W - 48, H - 20, f"取得 {now:%m/%d %H:%M}", 32, True, "rd")
     return img
 
+def add_margin(img):
+    scale = min((W - 2 * MARGIN) / W, (H - 2 * MARGIN) / H)
+    small = img.resize((round(W * scale), round(H * scale)), Image.LANCZOS)
+    canvas = Image.new("L", (W, H), 255)
+    canvas.paste(small, ((W - small.width) // 2, (H - small.height) // 2))
+    return canvas
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "public/weather.png")
     out.parent.mkdir(parents=True, exist_ok=True)
-    render(fetch(), datetime.now(JST)).save(out)
+    add_margin(render(fetch(), datetime.now(JST))).save(out)
     print("saved", out)
